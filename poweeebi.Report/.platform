@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "poweeebi"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4e19952b-a5f5-4857-ad7e-73712f1ba5c9"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "poweeebi"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "682ed5a5-8937-4761-8dd3-e2a1a52fcef0"
+  }
+}
