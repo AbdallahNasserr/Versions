@@ -9,10 +9,10 @@
     "width": 506.46058732612062
   },
   "visual": {
-    "visualType": "treemap",
+    "visualType": "pieChart",
     "query": {
       "queryState": {
-        "Group": {
+        "Category": {
           "projections": [
             {
               "field": {
@@ -31,7 +31,7 @@
             }
           ]
         },
-        "Values": {
+        "Y": {
           "projections": [
             {
               "field": {
@@ -54,6 +54,29 @@
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "Sales_North"
+                      }
+                    },
+                    "Property": "Quantity"
+                  }
+                },
+                "Function": 0
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
       }
     },
     "drillFilterOtherVisuals": true
@@ -61,7 +84,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "a83a64c36be24461e2ae",
+        "name": "5ba258f0fdcfa372b8fd",
         "field": {
           "Column": {
             "Expression": {
@@ -75,7 +98,7 @@
         "type": "Categorical"
       },
       {
-        "name": "22b78a0accc5f49405eb",
+        "name": "ff00f3d097e198c98ed6",
         "field": {
           "Aggregation": {
             "Expression": {
