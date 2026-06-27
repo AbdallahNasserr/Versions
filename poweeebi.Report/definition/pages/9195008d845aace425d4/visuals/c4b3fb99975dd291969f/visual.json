@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "c4b3fb99975dd291969f",
   "position": {
-    "x": 457.32635124224322,
-    "y": 137.95381669704031,
+    "x": 0,
+    "y": 0,
     "z": 0,
     "height": 582.051719762855,
     "width": 822.05356524948684
