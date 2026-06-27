@@ -1,0 +1,110 @@
+table Sales_North
+	lineageTag: d220b34f-51e2-48d3-95c0-1788bf452275
+
+	column 'Order ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 278be51d-8c91-4e05-bebe-b71b588d1f9f
+		summarizeBy: count
+		sourceColumn: Order ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1aa95229-8b80-48b7-9142-8f3eca7ac868
+		summarizeBy: none
+		sourceColumn: Order Date
+
+		variation Variation
+			isDefault
+			relationship: a76face0-56a2-4a3b-a54c-e458430289b4
+			defaultHierarchy: LocalDateTable_a3c8aede-3741-4e29-812d-a81add07669b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Customer Name'
+		dataType: string
+		lineageTag: f8d66b8a-c14c-4871-baac-386ae38ce524
+		summarizeBy: none
+		sourceColumn: Customer Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 0d00026c-ff5f-4744-b200-9223c6b558da
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 1025f0e4-dd89-42c9-a690-e7599fd8edfb
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region-Branch
+		dataType: string
+		lineageTag: 5dc2898e-0aec-49bb-a76a-6bfd1a24cd80
+		summarizeBy: none
+		sourceColumn: Region-Branch
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unit Price'
+		dataType: double
+		lineageTag: b0d64932-6dfd-45dc-91b7-56ecc5e34bf0
+		summarizeBy: sum
+		sourceColumn: Unit Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 194f5cd8-8df2-4b9f-b5eb-defcaf7a2b4d
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Amount'
+		dataType: double
+		lineageTag: 301e0023-92ae-4f1d-b5d3-140f3dcd5d06
+		summarizeBy: sum
+		sourceColumn: Sales Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Product Code'
+		dataType: string
+		lineageTag: f2e388c5-c563-49b6-a097-c8160cb1e3c5
+		summarizeBy: none
+		sourceColumn: Product Code
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Sales_North = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\acer\Downloads\Practice dataset (1).xlsx"), null, true),
+				    Sales_North_Sheet = Source{[Item="Sales_North",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Sales_North_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Order ID", Int64.Type}, {"Order Date", type date}, {"Customer Name", type text}, {"City", type text}, {"Category", type text}, {"Region-Branch", type text}, {"Unit Price", type number}, {"Quantity", Int64.Type}, {"Sales Amount", type number}, {"Product Code", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
